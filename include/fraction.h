@@ -40,5 +40,8 @@ public:
     bool isNegative() const;
     /*是否为 0*/
     bool isZero() const;
+
+    /*友元声明*/
+    friend class Expression; // 允许 Expression 访问 numerator/denominator
 };
 #endif

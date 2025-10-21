@@ -46,8 +46,11 @@ Fraction::Fraction(const string& str) {
 }
 
 string Fraction::toString() const {
-    if (denominator == 1) return to_string(numerator);
-    if (abs(numerator) > denominator) {
+    if (denominator == 1)
+        return to_string(numerator);
+    //输出的时候必须是真分数，因此这步把假的分数转化为真分数
+    if (abs(numerator) > denominator) 
+    {
         int whole = numerator / denominator;
         int num = abs(numerator) % denominator;
         return to_string(whole) + "'" + to_string(num) + "/" + to_string(denominator);

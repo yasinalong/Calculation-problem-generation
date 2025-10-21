@@ -13,6 +13,74 @@ ExpressionNode::ExpressionNode(char operation, shared_ptr<ExpressionNode> l, sha
 // ======================= Expression =======================
 //构造函数
 Expression::Expression(shared_ptr<ExpressionNode> r) : root(r) {}
+// 字符串构造函数：解析成树
+Expression::Expression(const std::string& expr) {
+    struct Parser {
+        std::string s;
+        size_t pos;
+        Parser(const std::string& str) : s(str), pos(0) {}
+
+        void skipSpaces() { while (pos < s.size() && isspace(s[pos])) pos++; }
+
+        std::shared_ptr<ExpressionNode> parseExpression() {
+            auto left = parseTerm();
+            while (true) {
+                skipSpaces();
+                if (pos >= s.size()) break;
+                char op = s[pos];
+                if (op != '+' && op != '-') break;
+                pos++;
+                auto right = parseTerm();
+                left = std::make_shared<ExpressionNode>(op, left, right);
+            }
+            return left;
+        }
+
+        std::shared_ptr<ExpressionNode> parseTerm() {
+            auto left = parseFactor();
+            while (true) {
+                skipSpaces();
+                if (pos >= s.size()) break;
+                char op = s[pos];
+                if (op != '*' && op != '/') break;
+                pos++;
+                auto right = parseFactor();
+                left = std::make_shared<ExpressionNode>(op, left, right);
+            }
+            return left;
+        }
+
+        std::shared_ptr<ExpressionNode> parseFactor() {
+            skipSpaces();
+            if (pos >= s.size()) throw std::runtime_error("意外结束");
+
+            if (s[pos] == '(') {
+                pos++;
+                auto node = parseExpression();
+                skipSpaces();
+                if (pos >= s.size() || s[pos] != ')') throw std::runtime_error("缺少右括号");
+                pos++;
+                return node;
+            } else if (s[pos] == '-') {
+                pos++;
+                return std::make_shared<ExpressionNode>('-', std::make_shared<ExpressionNode>(Fraction(0)), parseFactor());
+            } else {
+                return std::make_shared<ExpressionNode>(parseNumber());
+            }
+        }
+
+        Fraction parseNumber() {
+            skipSpaces();
+            size_t start = pos;
+            while (pos < s.size() && (isdigit(s[pos]) || s[pos]=='/' || s[pos]=='\'')) pos++;
+            if (start == pos) throw std::runtime_error("数字解析失败");
+            return Fraction(s.substr(start, pos - start));
+        }
+    };
+
+    Parser parser(expr);
+    root = parser.parseExpression();
+}
 
 // 递归求值
 Fraction Expression::evaluate(shared_ptr<ExpressionNode> node) const 

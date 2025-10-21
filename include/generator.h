@@ -31,6 +31,7 @@ private:
     pair<bool, Fraction> evaluateNonNegative(shared_ptr<ExpressionNode> node) const;            //判断中间值有没有负数
 public:
     Expression(shared_ptr<ExpressionNode> r = nullptr);                                 
+    Expression(const string& exprStr);                                                          // 新增构造函数
 
     Fraction evaluate() const;                                                                  //计算表达式的值    
     string toString() const;                                                                    //转化为字符串

@@ -73,12 +73,27 @@ int main(int argc, char* argv[])
             return 1;
         }
         //生成 n 到题目 
+        /*
+        std::vector<std::string> problems;
+        std::vector<std::string> answers;
+        problems.reserve(n);    // 预分配空间
+        answers.reserve(n);     // 预分配空间
+        for (int i = 0; i < n; ++i) {
+            auto [problem, answer] = generator.generateProblem();
+            problems.push_back(problem.toString());
+            answers.push_back(answer.toString());
+        }    
+        for(int i=0;i<n;i++)
+        {
+            exFile << problems[i] << std::endl;
+            ansFile << answers[i] << std::endl;
+        }
+        */
         for (int i = 0; i < n; ++i) {
             auto [problem, answer] = generator.generateProblem();
             exFile << problem.toString() << std::endl;
             ansFile << answer.toString() << std::endl;
         }    
-        
         exFile.close();
         ansFile.close();
         std::cout << "生成 " << n << " 道题目完成，已保存到 Exercises.txt 和 Answers.txt" << std::endl;

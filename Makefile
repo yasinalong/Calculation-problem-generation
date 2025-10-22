@@ -17,7 +17,7 @@ $(TARGET): $(OBJS)
 
 # 编译每个 .cpp 文件为 .o
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp | $(OBJ_DIR)
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+	$(CXX) -O2 $(CXXFLAGS) -c $< -o $@ 
 
 # 创建 build 目录（若不存在）
 $(OBJ_DIR):
@@ -25,7 +25,7 @@ $(OBJ_DIR):
 
 # 清理构建文件
 clean:
-	rm -rf $(OBJ_DIR) $(TARGET)
+	rm -rf $(OBJ_DIR) $(TARGET) Exercises.txt  Answers.txt Grade.txt
 
 # 伪目标
 .PHONY: all clean

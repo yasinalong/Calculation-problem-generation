@@ -33,6 +33,9 @@ int main(int argc, char* argv[])
                   << "注意: 必须要有-r 参数\n";   
         return 1;
     }
+    #ifdef PowerView
+    auto start = std::chrono::high_resolution_clock::now();
+    #endif
     //改变工作目录
     change_dir(argv[0]);
     std::string mode;
@@ -84,6 +87,10 @@ int main(int argc, char* argv[])
         std::cerr << "参数错误！使用 -n 和 -r 生成题目，或使用 -e 和 -a 检查答案" << std::endl;
         return 1;
     }
-    
+    #ifdef PowerView
+    auto stop = std::chrono::high_resolution_clock::now();
+    auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start).count();
+    std::cout << "运行时间: " << duration << " ms\n";   
+    #endif
     return 0;
 }

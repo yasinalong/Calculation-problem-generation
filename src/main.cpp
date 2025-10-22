@@ -20,7 +20,12 @@ void change_dir(char* d)
         n--;
     }
     d[n-1]='\0';
-    chdir(d);
+    int ret = chdir(d);
+    if(ret == -1)
+    {
+        std::cerr<<"chdir error"<<std::endl;
+        exit(1);
+    }
     return ;
 }
 

@@ -10,6 +10,7 @@
 #include <map>
 #include <algorithm>
 #include <memory>
+#include <cstring>
 
 #include <unistd.h>
 
